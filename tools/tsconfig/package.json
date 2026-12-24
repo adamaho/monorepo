@@ -8,8 +8,8 @@
   },
   "exports": {
     "./base": "./src/base.json",
-    "./service": "./src/service.json",
-    "./app-vite": "./src/app-vite.json"
+    "./effect": "./src/effect.json",
+    "./effect-node": "./src/effect-node.json"
   },
   "scripts": {
     "clean": "rimraf node_modules dist build .turbo coverage",

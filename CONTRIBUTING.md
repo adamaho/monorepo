@@ -98,7 +98,7 @@ version. Keep inter-package imports on workspace package names and their public
 `exports`; aliases are private to the package declaring them. Do not introduce
 TypeScript-only `paths` mappings or duplicate aliases in test/bundler config.
 
-Use the shared `service` (NodeNext) or `app-vite` (bundler) TypeScript preset,
+Use the shared `effect-node` (NodeNext) or `effect` (bundler) TypeScript preset,
 which enables `resolvePackageJsonImports`. Include `test/**/*.ts` and set
 `rootDir` to `.` when type-checking tests alongside source. Node.js 26 runs
 source `.ts` entry points directly; Vitest and Vite resolve the same imports

@@ -5,11 +5,11 @@ Shared TypeScript configurations for this Turborepo.
 ## Exports
 
 - `@monorepo/tool-tsconfig/base`: strict baseline compiler defaults.
-- `@monorepo/tool-tsconfig/service`: NodeNext defaults and Effect diagnostics for services.
-- `@monorepo/tool-tsconfig/app-vite`: bundler and React defaults for Vite workspaces.
+- `@monorepo/tool-tsconfig/effect`: Effect diagnostics with bundler resolution and no ambient types.
+- `@monorepo/tool-tsconfig/effect-node`: the `effect` preset with NodeNext resolution and Node.js types.
 
 The presets extend `@adamaho/nopeus-tsconfig` from the workspace catalog.
-The Effect preset disables `unstableApiUsage` diagnostics so services can
+The Effect preset disables `unstableApiUsage` diagnostics so packages can
 intentionally use Effect's unstable APIs. Installing dependencies patches the
 TypeScript compiler with the catalog's `@effect/tsgo` version via this package's
 `prepare` script.
@@ -29,7 +29,7 @@ TypeScript compiler with the catalog's `@effect/tsgo` version via this package's
 }
 ```
 
-Both `service` and `app-vite` resolve package-local aliases from `package.json`.
+Both `effect` and `effect-node` resolve package-local aliases from `package.json`.
 Use imports such as `#src/billing/calculate-total.ts` with explicit TypeScript
 extensions. Add `#test/*` only when a `test` folder exists. See the
 [package import conventions](../../CONTRIBUTING.md#package-imports) for tests,
@@ -39,7 +39,7 @@ workspace boundaries, and build output requirements.
 
 ```json
 {
-  "extends": "@monorepo/tool-tsconfig/service",
+  "extends": "@monorepo/tool-tsconfig/effect-node",
   "compilerOptions": {
     "outDir": "dist",
     "rootDir": "src"
@@ -47,3 +47,6 @@ workspace boundaries, and build output requirements.
   "include": ["src/**/*.ts"]
 }
 ```
+
+Browser packages can extend `effect-node` and add `DOM` and `DOM.Iterable` to
+`lib`.
