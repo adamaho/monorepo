@@ -16,15 +16,17 @@ TypeScript compiler with the catalog's `@effect/tsgo` version via this package's
 
 ## Usage in a workspace package
 
-1. Add this package to the workspace's `devDependencies`:
+1. Add this package and the Node.js types to the workspace's `package.json`:
 
 ```json
 {
+  "type": "module",
   "imports": {
     "#src/*": "./src/*"
   },
   "devDependencies": {
-    "@monorepo/tool-tsconfig": "workspace:*"
+    "@monorepo/tool-tsconfig": "workspace:*",
+    "@types/node": "catalog:"
   }
 }
 ```
